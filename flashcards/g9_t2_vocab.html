@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <!-- 2026-27 Term 2 spelling list: 4 weeks x 12 words, groups transcribed from the school sheet received 2026-11-29; handwritten quiz dates shown per week. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 9 Term 2 Vocab Master - Glass Edition</title>
+    <meta name="description" content="Isaac's Grade 9 Term 2 (2026-27) spelling flashcards — Headway & G.T. Reading, 48 words by week with quiz dates and word families.">
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.15);
+            --glass-border: rgba(255, 255, 255, 0.3);
+            --primary-text: #ffffff;
+            --accent-yellow: #ffee58;
+            --accent-blue: #81d4fa;
+            --card-front: rgba(255, 255, 255, 0.2);
+            --card-back: rgba(255, 253, 231, 0.95);
+            --text-dark: #1a237e;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 25%, #312e81 50%, #1e1b4b 75%, #0f172a 100%);
+            background-attachment: fixed;
+            color: var(--primary-text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        header {
+            padding: 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(15px);
+            background: rgba(15, 23, 42, 0.6);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .site-title {
+            font-size: 1.1rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--accent-yellow);
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .search-box {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        #vocabSearch {
+            width: 100%;
+            padding: 15px 50px 15px 25px;
+            border-radius: 30px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1.1rem;
+            outline: none;
+            transition: 0.3s;
+            backdrop-filter: blur(5px);
+        }
+
+        #vocabSearch:focus {
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 20px rgba(129, 212, 250, 0.3);
+        }
+
+        .clear-search {
+            position: absolute;
+            right: 15px;
+            width: 30px;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: 0.2s;
+            user-select: none;
+        }
+
+        .clear-search:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: scale(1.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .week-title {
+            font-size: 1.8rem;
+            margin: 40px 0 20px;
+            color: var(--accent-yellow);
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            border-left: 5px solid var(--accent-yellow);
+            padding-left: 15px;
+        }
+
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 50px;
+            padding: 20px 0;
+        }
+
+        .stack-wrapper {
+            position: relative;
+            height: 200px;
+            width: 100%;
+            perspective: 1000px;
+        }
+
+        .card-stack {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+            transition: 0.5s ease;
+            transform-style: preserve-3d;
+        }
+
+        .card-item {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--card-front);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transform-style: preserve-3d;
+        }
+
+        .card-item:nth-child(2) { transform: translate(6px, 6px); z-index: -1; opacity: 0.8; }
+        .card-item:nth-child(3) { transform: translate(12px, 12px); z-index: -2; opacity: 0.6; }
+        .card-item:nth-child(n+4) { display: none; }
+
+        .card-stack:hover .card-item:nth-child(2) { transform: translate(12px, 12px); }
+        .card-stack:hover .card-item:nth-child(3) { transform: translate(24px, 24px); }
+
+        #focusOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.6);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            visibility: hidden;
+            opacity: 0;
+            pointer-events: none;
+            backdrop-filter: blur(0px);
+            transition: opacity 0.4s ease, backdrop-filter 0.4s ease, visibility 0s linear 0.4s;
+        }
+
+        #focusOverlay.active {
+            visibility: visible;
+            opacity: 1;
+            pointer-events: auto;
+            backdrop-filter: blur(20px);
+            transition: opacity 0.4s ease, backdrop-filter 0.4s ease, visibility 0s linear 0s;
+        }
+
+        .focus-container {
+            width: 90%;
+            max-width: 800px;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            padding: 40px;
+            overflow-y: auto;
+            scroll-behavior: smooth;
+            opacity: 0;
+            transform-origin: center center;
+        }
+
+        .focus-container.animate-in {
+            opacity: 1;
+            transform: translate(0, 0) scale(1) !important;
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+        }
+
+        .focus-card {
+            min-height: 250px;
+            position: relative;
+            perspective: 1000px;
+            width: 100%;
+            flex-shrink: 0;
+        }
+
+        .focus-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+
+        .focus-card.flipped .focus-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            box-sizing: border-box;
+            border: 1px solid var(--glass-border);
+        }
+
+        .face-front {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            align-items: center;
+        }
+
+        .face-back {
+            background: var(--card-back);
+            color: var(--text-dark);
+            transform: rotateY(180deg);
+            text-align: left;
+        }
+
+        .word-main { font-size: 2rem; font-weight: 800; color: var(--accent-blue); margin: 0; }
+        .pos-badge { background: var(--accent-blue); color: #000; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: bold; margin-top: 10px; }
+        .family-label { position: absolute; top: 15px; left: 15px; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,0.5); }
+
+        .chi-def { font-size: 1.4rem; color: #d32f2f; font-weight: bold; margin-bottom: 15px; }
+        .eng-def { font-size: 1rem; line-height: 1.5; margin-bottom: 15px; color: #444; }
+        .ex-sentence { font-style: italic; color: #555; border-left: 4px solid var(--accent-blue); padding-left: 15px; font-size: 0.95rem; }
+
+        .close-btn {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            color: white;
+            font-size: 3rem;
+            cursor: pointer;
+            z-index: 2001;
+            opacity: 0;
+            transition: opacity 0.5s ease 0.2s;
+        }
+
+        #focusOverlay.active .close-btn {
+            opacity: 1;
+        }
+
+        .focus-container::-webkit-scrollbar { width: 8px; }
+        .focus-container::-webkit-scrollbar-track { background: transparent; }
+        .focus-container::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 10px; }
+
+
+        .quiz-date { font-size: 0.95rem; font-weight: 700; color: var(--accent-blue); margin-top: 6px; letter-spacing: 0.5px; }
+        .week-title { display: flex; flex-direction: column; }
+        @media (max-width: 600px) {
+            .vocab-grid { grid-template-columns: 1fr; }
+            .focus-container { padding: 10px; }
+            .word-main { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="site-title">★ Grade 9 · Term 2 Vocab Master ★ 2026-27</div>
+    <div class="search-box">
+        <input type="text" id="vocabSearch" placeholder="搜尋單字、週數、日期或中文 (e.g. Week 7, 4/1, 狂喜)" onkeyup="filterVocabs()">
+        <span class="clear-search" id="clearBtn" onclick="clearSearch()">&times;</span>
+    </div>
+</header>
+
+<div id="focusOverlay" onclick="closeFocus()">
+    <span class="close-btn">&times;</span>
+    <div class="focus-container" onclick="event.stopPropagation()">
+        <!-- Expanded cards appear here -->
+    </div>
+</div>
+
+<div class="container" id="mainApp">
+    <!-- Main content injected here -->
+</div>
+
+<script>
+    const allData = [
+        {
+            "week": "Week 4: Headway",
+            "date": "2026-12-14",
+            "items": [
+                {
+                    "root": "Obviously",
+                    "pos": "adv",
+                    "chi": "<明顯地; 顯然>",
+                    "eng": "Used when something is easy to see or understand.",
+                    "ex": "Obviously, nobody wants to fail the test.",
+                    "family": [
+                        {
+                            "word": "Obvious",
+                            "pos": "adj",
+                            "chi": "<明顯的>",
+                            "eng": "Easy to see or understand.",
+                            "ex": "It was obvious that he had not studied."
+                        }
+                    ]
+                },
+                {
+                    "root": "Vanishing",
+                    "pos": "v (ing)",
+                    "chi": "<逐漸消失>",
+                    "eng": "Disappearing gradually.",
+                    "ex": "The fog was vanishing as the sun rose.",
+                    "family": [
+                        {
+                            "word": "Vanish",
+                            "pos": "v",
+                            "chi": "<消失>",
+                            "eng": "To disappear completely.",
+                            "ex": "The magician made the rabbit vanish."
+                        }
+                    ]
+                },
+                {
+                    "root": "Deserted",
+                    "pos": "adj",
+                    "chi": "<空無一人的; 被遺棄的>",
+                    "eng": "Empty because everyone has left.",
+                    "ex": "The playground was deserted at midnight.",
+                    "family": [
+                        {
+                            "word": "Desert",
+                            "pos": "v",
+                            "chi": "<拋棄; 離棄>",
+                            "eng": "To leave someone or something behind.",
+                            "ex": "He deserted his friends when they needed him."
+                        },
+                        {
+                            "word": "Deserted",
+                            "pos": "v (past)",
+                            "chi": "<拋棄了 (過去式)>",
+                            "eng": "Left someone behind.",
+                            "ex": "The soldier deserted his post."
+                        },
+                        {
+                            "word": "Desertion",
+                            "pos": "n",
+                            "chi": "<遺棄; 逃亡>",
+                            "eng": "The act of leaving someone or a duty.",
+                            "ex": "Desertion from the army was punished severely."
+                        }
+                    ]
+                },
+                {
+                    "root": "Clutching",
+                    "pos": "v (ing)",
+                    "chi": "<緊握; 抓緊>",
+                    "eng": "Holding something tightly.",
+                    "ex": "She was clutching her ticket nervously.",
+                    "family": [
+                        {
+                            "word": "Clutch",
+                            "pos": "v/n",
+                            "chi": "<緊握; 離合器>",
+                            "eng": "To hold tightly; the pedal in a car that changes gear.",
+                            "ex": "He clutched the rope with both hands."
+                        }
+                    ]
+                },
+                {
+                    "root": "Melodrama",
+                    "pos": "n",
+                    "chi": "<鬧劇; 耍派情的場面>",
+                    "eng": "An event that is exaggerated and full of emotion.",
+                    "ex": "Her speech turned into melodrama when she started crying.",
+                    "family": [
+                        {
+                            "word": "Melodramatic",
+                            "pos": "adj",
+                            "chi": "<誇張煽情的>",
+                            "eng": "Too emotional and exaggerated.",
+                            "ex": "He gave a melodramatic sigh of despair."
+                        }
+                    ]
+                },
+                {
+                    "root": "Precautions",
+                    "pos": "n (pl)",
+                    "chi": "<預防措施>",
+                    "eng": "Actions taken to stop something bad happening.",
+                    "ex": "Take precautions against the flu by washing your hands.",
+                    "family": [
+                        {
+                            "word": "Precaution",
+                            "pos": "n",
+                            "chi": "<預防措施 (單數)>",
+                            "eng": "An action done to avoid danger.",
+                            "ex": "Wearing a helmet is a simple precaution."
+                        },
+                        {
+                            "word": "Precautionary",
+                            "pos": "adj",
+                            "chi": "<預防性的>",
+                            "eng": "Done to prevent harm.",
+                            "ex": "The school took precautionary measures during the storm."
+                        }
+                    ]
+                },
+                {
+                    "root": "Alerted",
+                    "pos": "v (past)",
+                    "chi": "<警告; 使警覺 (過去式)>",
+                    "eng": "Warned someone about danger.",
+                    "ex": "The guard alerted the police immediately.",
+                    "family": [
+                        {
+                            "word": "Alert",
+                            "pos": "v/adj",
+                            "chi": "<警告; 警覺的>",
+                            "eng": "To warn; quick to notice things.",
+                            "ex": "Stay alert when you cross the road."
+                        },
+                        {
+                            "word": "Alertness",
+                            "pos": "n",
+                            "chi": "<警覺; 機警>",
+                            "eng": "The state of being watchful.",
+                            "ex": "The driver's alertness prevented an accident."
+                        }
+                    ]
+                },
+                {
+                    "root": "Dangerously",
+                    "pos": "adv",
+                    "chi": "<危險地>",
+                    "eng": "In a way that could cause harm.",
+                    "ex": "He was driving dangerously close to the edge.",
+                    "family": [
+                        {
+                            "word": "Dangerous",
+                            "pos": "adj",
+                            "chi": "<危險的>",
+                            "eng": "Able to hurt or harm someone.",
+                            "ex": "Swimming here is dangerous."
+                        },
+                        {
+                            "word": "Danger",
+                            "pos": "n",
+                            "chi": "<危險>",
+                            "eng": "The possibility of harm.",
+                            "ex": "The sign warned us of danger."
+                        },
+                        {
+                            "word": "Endanger",
+                            "pos": "v",
+                            "chi": "<危及; 使陷入危險>",
+                            "eng": "To put someone in danger.",
+                            "ex": "Smoking endangers your health."
+                        }
+                    ]
+                },
+                {
+                    "root": "Fortnight",
+                    "pos": "n",
+                    "chi": "<兩星期; 十四天>",
+                    "eng": "A period of two weeks.",
+                    "ex": "We have a maths test every fortnight."
+                },
+                {
+                    "root": "Awakened",
+                    "pos": "v (past)",
+                    "chi": "<喚醒; 使覺醒 (過去式)>",
+                    "eng": "Woke up, or made someone aware of something.",
+                    "ex": "The trip awakened his interest in history.",
+                    "family": [
+                        {
+                            "word": "Awake",
+                            "pos": "adj/v",
+                            "chi": "<醒著的; 醒來>",
+                            "eng": "Not sleeping.",
+                            "ex": "I was awake long before my alarm."
+                        },
+                        {
+                            "word": "Awakening",
+                            "pos": "n",
+                            "chi": "<覺醒; 醒悟>",
+                            "eng": "A moment when someone realises something important.",
+                            "ex": "The film caused a political awakening."
+                        },
+                        {
+                            "word": "Awaken",
+                            "pos": "v",
+                            "chi": "<喚醒; 喚起>",
+                            "eng": "To wake up or to make someone aware of something.",
+                            "ex": "The news awakened public anger."
+                        }
+                    ]
+                },
+                {
+                    "root": "Overhead",
+                    "pos": "adv/adj",
+                    "chi": "<在頭頂上方; 頭上的>",
+                    "eng": "Above your head.",
+                    "ex": "Birds were circling overhead."
+                },
+                {
+                    "root": "Speculation",
+                    "pos": "n",
+                    "chi": "<推測; 投機買賣>",
+                    "eng": "Ideas formed without definite proof.",
+                    "ex": "There is speculation that the principal will retire.",
+                    "family": [
+                        {
+                            "word": "Speculate",
+                            "pos": "v",
+                            "chi": "<推測; 投機>",
+                            "eng": "To guess without enough evidence.",
+                            "ex": "Scientists speculate that the planet once had water."
+                        },
+                        {
+                            "word": "Speculative",
+                            "pos": "adj",
+                            "chi": "<推測的; 投機的>",
+                            "eng": "Based on guessing, not proof.",
+                            "ex": "The report is highly speculative."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "week": "Week 7: G.T. Reading",
+            "date": "2027-01-04",
+            "items": [
+                {
+                    "root": "Star-Crossed",
+                    "pos": "adj",
+                    "chi": "<命運多舛的; 命運作對的>",
+                    "eng": "Kept apart by bad luck or fate.",
+                    "ex": "Romeo and Juliet are star-crossed lovers.",
+                    "family": [
+                        {
+                            "word": "Star-Crossed Lovers",
+                            "pos": "phrase",
+                            "chi": "<命運多舛的戀人>",
+                            "eng": "Two lovers whose relationship is doomed by fate.",
+                            "ex": "The play tells of star-crossed lovers from rival families."
+                        }
+                    ]
+                },
+                {
+                    "root": "Dignity",
+                    "pos": "n",
+                    "chi": "<尊嚴>",
+                    "eng": "Calm, serious behaviour that earns respect.",
+                    "ex": "She accepted the prize with dignity.",
+                    "family": [
+                        {
+                            "word": "Dignified",
+                            "pos": "adj",
+                            "chi": "<有尊嚴的; 莊重的>",
+                            "eng": "Calm and deserving respect.",
+                            "ex": "He gave a dignified speech."
+                        },
+                        {
+                            "word": "Dignify",
+                            "pos": "v",
+                            "chi": "<使有尊嚴; 抬高>",
+                            "eng": "To make something seem worthy of respect.",
+                            "ex": "He refused to dignify the insult with a reply."
+                        }
+                    ]
+                },
+                {
+                    "root": "Inconstant",
+                    "pos": "adj",
+                    "chi": "<反覆無常的; 不忠的>",
+                    "eng": "Changing too often; not loyal or steady.",
+                    "ex": "He blamed the inconstant moon for his changing mood.",
+                    "family": [
+                        {
+                            "word": "Constant",
+                            "pos": "adj",
+                            "chi": "<恆定的; 持續的>",
+                            "eng": "Not changing.",
+                            "ex": "The machine makes a constant noise."
+                        },
+                        {
+                            "word": "Inconstancy",
+                            "pos": "n",
+                            "chi": "<無常; 不堅定>",
+                            "eng": "The quality of changing all the time.",
+                            "ex": "The inconstancy of the weather ruined our plans."
+                        }
+                    ]
+                },
+                {
+                    "root": "Legitimize",
+                    "pos": "v",
+                    "chi": "<使合法化; 使正當化>",
+                    "eng": "To make something legal or acceptable.",
+                    "ex": "The new law legitimized the protest.",
+                    "family": [
+                        {
+                            "word": "Legitimate",
+                            "pos": "adj",
+                            "chi": "<合法的; 正當的>",
+                            "eng": "Allowed by law; fair and reasonable.",
+                            "ex": "He had a legitimate reason for being late."
+                        },
+                        {
+                            "word": "Legitimacy",
+                            "pos": "n",
+                            "chi": "<合法性; 正當性>",
+                            "eng": "The state of being legal or acceptable.",
+                            "ex": "Voters questioned the legitimacy of the result."
+                        },
+                        {
+                            "word": "Illegitimate",
+                            "pos": "adj",
+                            "chi": "<非法的; 不正當的>",
+                            "eng": "Not legal or not acceptable.",
+                            "ex": "They used illegitimate means to win."
+                        }
+                    ]
+                },
+                {
+                    "root": "Rage",
+                    "pos": "n/v",
+                    "chi": "<狂怒; 大怒>",
+                    "eng": "Extreme anger.",
+                    "ex": "He flew into a rage when he read the letter.",
+                    "family": [
+                        {
+                            "word": "Enrage",
+                            "pos": "v",
+                            "chi": "<激怒>",
+                            "eng": "To make someone extremely angry.",
+                            "ex": "She was enraged by the unfair decision."
+                        }
+                    ]
+                },
+                {
+                    "root": "Feud",
+                    "pos": "n/v",
+                    "chi": "<世仇; 長期爭鬥>",
+                    "eng": "A long, bitter quarrel between families or groups.",
+                    "ex": "The feud between the two families lasted for years."
+                },
+                {
+                    "root": "Civilians",
+                    "pos": "n (pl)",
+                    "chi": "<平民; 老百姓>",
+                    "eng": "People who are not soldiers or police.",
+                    "ex": "The war forced thousands of civilians to flee.",
+                    "family": [
+                        {
+                            "word": "Civilian",
+                            "pos": "n",
+                            "chi": "<平民 (單數)>",
+                            "eng": "A person who is not in the armed forces.",
+                            "ex": "One civilian was injured in the crossfire."
+                        },
+                        {
+                            "word": "Civil",
+                            "pos": "adj",
+                            "chi": "<公民的; 有禮貌的>",
+                            "eng": "Relating to citizens; polite.",
+                            "ex": "Everyone has civil rights."
+                        },
+                        {
+                            "word": "Civilian",
+                            "pos": "adj",
+                            "chi": "<民用的; 非軍事的>",
+                            "eng": "Not military.",
+                            "ex": "Civilian cars were not allowed near the base."
+                        }
+                    ]
+                },
+                {
+                    "root": "Patriarch",
+                    "pos": "n",
+                    "chi": "<家長; 族長; 主教>",
+                    "eng": "The male head of a family or group.",
+                    "ex": "The patriarch ruled the family with strict rules.",
+                    "family": [
+                        {
+                            "word": "Patriarchal",
+                            "pos": "adj",
+                            "chi": "<父權的; 以男性為中心的>",
+                            "eng": "Controlled by men.",
+                            "ex": "It was a patriarchal society."
+                        },
+                        {
+                            "word": "Patriarchy",
+                            "pos": "n",
+                            "chi": "<父權制度>",
+                            "eng": "A system in which men hold the power.",
+                            "ex": "The play challenges the patriarchy of Verona."
+                        },
+                        {
+                            "word": "Matriarch",
+                            "pos": "n",
+                            "chi": "<女家長; 女族長>",
+                            "eng": "The female head of a family.",
+                            "ex": "The matriarch made all the important decisions."
+                        }
+                    ]
+                },
+                {
+                    "root": "Priest",
+                    "pos": "n",
+                    "chi": "<神父; 神職人員>",
+                    "eng": "A person who performs religious ceremonies.",
+                    "ex": "The priest agreed to marry the young couple in secret.",
+                    "family": [
+                        {
+                            "word": "Priestess",
+                            "pos": "n",
+                            "chi": "<女祭司>",
+                            "eng": "A female religious leader.",
+                            "ex": "The priestess read the signs in the temple."
+                        }
+                    ]
+                },
+                {
+                    "root": "Lovesick",
+                    "pos": "adj",
+                    "chi": "<害相思的; 因愛而憔悴的>",
+                    "eng": "So unhappy in love that you cannot think clearly.",
+                    "ex": "The lovesick boy spent all day writing poems.",
+                    "family": [
+                        {
+                            "word": "Homesick",
+                            "pos": "adj",
+                            "chi": "<思鄉的>",
+                            "eng": "Missing home.",
+                            "ex": "She felt homesick during her first week abroad."
+                        }
+                    ]
+                },
+                {
+                    "root": "Obsessed",
+                    "pos": "adj",
+                    "chi": "<癡迷的; 著迷的>",
+                    "eng": "Unable to stop thinking about something.",
+                    "ex": "He was obsessed with the idea of revenge.",
+                    "family": [
+                        {
+                            "word": "Obsess",
+                            "pos": "v",
+                            "chi": "<使癡迷; 纏繞心頭>",
+                            "eng": "To fill someone's mind completely.",
+                            "ex": "The thought of failure obsessed him."
+                        },
+                        {
+                            "word": "Obsession",
+                            "pos": "n",
+                            "chi": "<癡迷; 執念>",
+                            "eng": "Something you think about all the time.",
+                            "ex": "Fitness became an obsession."
+                        },
+                        {
+                            "word": "Obsessive",
+                            "pos": "adj",
+                            "chi": "<著迷的; 過度的>",
+                            "eng": "Thinking about something too much.",
+                            "ex": "He has an obsessive attention to detail."
+                        }
+                    ]
+                },
+                {
+                    "root": "Prioritized",
+                    "pos": "v (past)",
+                    "chi": "<優先處理 (過去式)>",
+                    "eng": "Decided that something was most important.",
+                    "ex": "She prioritized homework over gaming.",
+                    "family": [
+                        {
+                            "word": "Prioritize",
+                            "pos": "v",
+                            "chi": "<優先處理; 排定優先次序>",
+                            "eng": "To deal with the most important thing first.",
+                            "ex": "Prioritize your tasks before the deadline."
+                        },
+                        {
+                            "word": "Priority",
+                            "pos": "n",
+                            "chi": "<優先事項>",
+                            "eng": "Something regarded as more important.",
+                            "ex": "Safety is our top priority."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "week": "Week 8: Headway",
+            "date": "2027-01-11",
+            "items": [
+                {
+                    "root": "Assert",
+                    "pos": "v",
+                    "chi": "<斷言; 維護>",
+                    "eng": "To state firmly; to insist on your rights.",
+                    "ex": "She asserted that she was innocent.",
+                    "family": [
+                        {
+                            "word": "Assertion",
+                            "pos": "n",
+                            "chi": "<斷言; 聲明>",
+                            "eng": "A statement made firmly.",
+                            "ex": "His assertion was not supported by evidence."
+                        },
+                        {
+                            "word": "Assertive",
+                            "pos": "adj",
+                            "chi": "<堅定自信的>",
+                            "eng": "Confident and direct.",
+                            "ex": "Be assertive when you ask for help."
+                        }
+                    ]
+                },
+                {
+                    "root": "Popular",
+                    "pos": "adj",
+                    "chi": "<受歡迎的; 流行的>",
+                    "eng": "Liked by many people.",
+                    "ex": "Basketball is popular in our school.",
+                    "family": [
+                        {
+                            "word": "Popularity",
+                            "pos": "n",
+                            "chi": "<受歡迎; 人氣>",
+                            "eng": "The state of being liked by many.",
+                            "ex": "The singer's popularity grew quickly."
+                        },
+                        {
+                            "word": "Populist",
+                            "pos": "adj",
+                            "chi": "<平民主義的>",
+                            "eng": "Claiming to represent ordinary people.",
+                            "ex": "The populist leader promised lower taxes."
+                        }
+                    ]
+                },
+                {
+                    "root": "Stunning",
+                    "pos": "adj",
+                    "chi": "<極美的; 令人震驚的>",
+                    "eng": "Very beautiful or surprising.",
+                    "ex": "The view from the peak was stunning.",
+                    "family": [
+                        {
+                            "word": "Stun",
+                            "pos": "v",
+                            "chi": "<使震驚; 打昏>",
+                            "eng": "To shock or knock out.",
+                            "ex": "The news stunned everyone."
+                        },
+                        {
+                            "word": "Stunned",
+                            "pos": "adj",
+                            "chi": "<震驚的>",
+                            "eng": "Extremely shocked.",
+                            "ex": "He was stunned by the result."
+                        },
+                        {
+                            "word": "Stunningly",
+                            "pos": "adv",
+                            "chi": "<極其; 令人驚嘆地>",
+                            "eng": "In a very beautiful or surprising way.",
+                            "ex": "The hall was stunningly decorated."
+                        }
+                    ]
+                },
+                {
+                    "root": "Suffer",
+                    "pos": "v",
+                    "chi": "<遭受; 忍受>",
+                    "eng": "To experience pain or something unpleasant.",
+                    "ex": "Many people suffer from allergies in spring.",
+                    "family": [
+                        {
+                            "word": "Suffering",
+                            "pos": "n",
+                            "chi": "<痛苦; 苦難>",
+                            "eng": "Physical or mental pain.",
+                            "ex": "The war caused great suffering."
+                        },
+                        {
+                            "word": "Sufferer",
+                            "pos": "n",
+                            "chi": "<患者; 受苦者>",
+                            "eng": "A person who suffers from an illness.",
+                            "ex": "Hay fever sufferers dread the summer."
+                        }
+                    ]
+                },
+                {
+                    "root": "Elaborate",
+                    "pos": "adj/v",
+                    "chi": "<精心製作的; 詳細說明>",
+                    "eng": "Complicated and detailed; to explain in detail.",
+                    "ex": "They made elaborate plans for the ceremony.",
+                    "family": [
+                        {
+                            "word": "Elaborately",
+                            "pos": "adv",
+                            "chi": "<精心地; 精細地>",
+                            "eng": "With a lot of detail.",
+                            "ex": "The temple was elaborately decorated."
+                        },
+                        {
+                            "word": "Elaboration",
+                            "pos": "n",
+                            "chi": "<詳盡闡述; 精細>",
+                            "eng": "The act of adding more detail.",
+                            "ex": "Your essay needs more elaboration."
+                        }
+                    ]
+                },
+                {
+                    "root": "Intrusion",
+                    "pos": "n",
+                    "chi": "<侵入; 打擾>",
+                    "eng": "Entering a place where you are not welcome.",
+                    "ex": "The burglar's intrusion woke the whole family.",
+                    "family": [
+                        {
+                            "word": "Intrude",
+                            "pos": "v",
+                            "chi": "<侵入; 打擾>",
+                            "eng": "To enter uninvited.",
+                            "ex": "Sorry to intrude on your meeting."
+                        },
+                        {
+                            "word": "Intruder",
+                            "pos": "n",
+                            "chi": "<入侵者>",
+                            "eng": "Someone who enters without permission.",
+                            "ex": "An intruder was seen near the gate."
+                        },
+                        {
+                            "word": "Intrusive",
+                            "pos": "adj",
+                            "chi": "<打擾的; 侵擾的>",
+                            "eng": "Too involved in someone's private life.",
+                            "ex": "The questions felt intrusive."
+                        }
+                    ]
+                },
+                {
+                    "root": "Conferencing",
+                    "pos": "n",
+                    "chi": "<開會; 會議 (視像)>",
+                    "eng": "Holding a meeting, often by video.",
+                    "ex": "Video conferencing saves travel time.",
+                    "family": [
+                        {
+                            "word": "Confer",
+                            "pos": "v",
+                            "chi": "<商討; 授予>",
+                            "eng": "To discuss; to give an award.",
+                            "ex": "The judges conferred before deciding."
+                        },
+                        {
+                            "word": "Conference",
+                            "pos": "n",
+                            "chi": "<會議; 研討會>",
+                            "eng": "A formal meeting.",
+                            "ex": "She attended a conference on climate change."
+                        }
+                    ]
+                },
+                {
+                    "root": "Arbitrary",
+                    "pos": "adj",
+                    "chi": "<任意的; 專橫的>",
+                    "eng": "Based on chance or personal opinion, not reason.",
+                    "ex": "The rule seemed arbitrary and unfair.",
+                    "family": [
+                        {
+                            "word": "Arbitrarily",
+                            "pos": "adv",
+                            "chi": "<任意地; 隨意地>",
+                            "eng": "Without a clear reason.",
+                            "ex": "The price was set arbitrarily."
+                        }
+                    ]
+                },
+                {
+                    "root": "Predicted",
+                    "pos": "v (past)",
+                    "chi": "<預測 (過去式)>",
+                    "eng": "Said what would happen in the future.",
+                    "ex": "Scientists predicted heavy rain.",
+                    "family": [
+                        {
+                            "word": "Predict",
+                            "pos": "v",
+                            "chi": "<預測>",
+                            "eng": "To say what will happen.",
+                            "ex": "It is hard to predict the future."
+                        },
+                        {
+                            "word": "Prediction",
+                            "pos": "n",
+                            "chi": "<預測; 預言>",
+                            "eng": "A statement about the future.",
+                            "ex": "My prediction came true."
+                        },
+                        {
+                            "word": "Predictable",
+                            "pos": "adj",
+                            "chi": "<可預測的>",
+                            "eng": "Easy to expect.",
+                            "ex": "The ending of the film was predictable."
+                        },
+                        {
+                            "word": "Unpredictable",
+                            "pos": "adj",
+                            "chi": "<難以預測的>",
+                            "eng": "Not able to be expected.",
+                            "ex": "March weather is unpredictable."
+                        }
+                    ]
+                },
+                {
+                    "root": "Paranoia",
+                    "pos": "n",
+                    "chi": "<偏執; 妄想; 疑神疑鬼>",
+                    "eng": "An unreasonable fear that others want to harm you.",
+                    "ex": "His paranoia made him distrust his closest friends.",
+                    "family": [
+                        {
+                            "word": "Paranoid",
+                            "pos": "adj",
+                            "chi": "<偏執的; 多疑的>",
+                            "eng": "Unreasonably suspicious.",
+                            "ex": "She became paranoid about losing her phone."
+                        }
+                    ]
+                },
+                {
+                    "root": "Unanimously",
+                    "pos": "adv",
+                    "chi": "<一致地; 全體通過地>",
+                    "eng": "With everyone agreeing.",
+                    "ex": "The class unanimously voted for the trip.",
+                    "family": [
+                        {
+                            "word": "Unanimous",
+                            "pos": "adj",
+                            "chi": "<一致同意的>",
+                            "eng": "Agreed by everyone.",
+                            "ex": "The decision was unanimous."
+                        },
+                        {
+                            "word": "Unanimity",
+                            "pos": "n",
+                            "chi": "<全體一致>",
+                            "eng": "Complete agreement.",
+                            "ex": "The vote ended in unanimity."
+                        }
+                    ]
+                },
+                {
+                    "root": "Widespread",
+                    "pos": "adj",
+                    "chi": "<廣泛的; 普遍的>",
+                    "eng": "Happening over a large area or among many people.",
+                    "ex": "There is widespread support for the new law.",
+                    "family": [
+                        {
+                            "word": "Widely",
+                            "pos": "adv",
+                            "chi": "<廣泛地>",
+                            "eng": "By many people or over a large area.",
+                            "ex": "The story was widely reported."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "week": "Week 10: G.T. Reading",
+            "date": "2027-01-25",
+            "items": [
+                {
+                    "root": "Exaggeration",
+                    "pos": "n",
+                    "chi": "<誇張; 誇大>",
+                    "eng": "Making something seem bigger or worse than it is.",
+                    "ex": "To say the homework took ten hours is an exaggeration.",
+                    "family": [
+                        {
+                            "word": "Exaggerate",
+                            "pos": "v",
+                            "chi": "<誇大; 夸張>",
+                            "eng": "To make something seem more than it really is.",
+                            "ex": "Don't exaggerate the problem."
+                        },
+                        {
+                            "word": "Exaggerated",
+                            "pos": "adj",
+                            "chi": "<誇張的>",
+                            "eng": "Made to seem larger than it is.",
+                            "ex": "He told the story with exaggerated gestures."
+                        }
+                    ]
+                },
+                {
+                    "root": "Contradicting",
+                    "pos": "v (ing)",
+                    "chi": "<反駁; 與…矛盾>",
+                    "eng": "Saying the opposite; being in conflict with.",
+                    "ex": "He kept contradicting everything his sister said.",
+                    "family": [
+                        {
+                            "word": "Contradict",
+                            "pos": "v",
+                            "chi": "<反駁; 否認>",
+                            "eng": "To say the opposite.",
+                            "ex": "Her actions contradict her words."
+                        },
+                        {
+                            "word": "Contradiction",
+                            "pos": "n",
+                            "chi": "<矛盾>",
+                            "eng": "A situation where facts disagree.",
+                            "ex": "There is a contradiction between his two statements."
+                        },
+                        {
+                            "word": "Contradictory",
+                            "pos": "adj",
+                            "chi": "<互相矛盾的>",
+                            "eng": "Involving opposite ideas.",
+                            "ex": "The witnesses gave contradictory accounts."
+                        }
+                    ]
+                },
+                {
+                    "root": "Spotlight",
+                    "pos": "n/v",
+                    "chi": "<聚光燈; 使注意>",
+                    "eng": "A strong light; public attention.",
+                    "ex": "The singer stood in the spotlight.",
+                    "family": [
+                        {
+                            "word": "In the spotlight",
+                            "pos": "phrase",
+                            "chi": "<受矚目>",
+                            "eng": "Receiving public attention.",
+                            "ex": "The scandal put the company in the spotlight."
+                        },
+                        {
+                            "word": "Spotlight",
+                            "pos": "v",
+                            "chi": "<突出; 使聚焦>",
+                            "eng": "To draw attention to.",
+                            "ex": "The report spotlights the problem of poverty."
+                        }
+                    ]
+                },
+                {
+                    "root": "Immature",
+                    "pos": "adj",
+                    "chi": "<不成熟的; 幼稚的>",
+                    "eng": "Not fully developed; childish.",
+                    "ex": "His immature behaviour annoyed the teacher.",
+                    "family": [
+                        {
+                            "word": "Mature",
+                            "pos": "adj/v",
+                            "chi": "<成熟的; 成熟>",
+                            "eng": "Fully developed; sensible for one's age.",
+                            "ex": "She is mature for a fourteen-year-old."
+                        },
+                        {
+                            "word": "Maturity",
+                            "pos": "n",
+                            "chi": "<成熟>",
+                            "eng": "The state of being fully developed.",
+                            "ex": "The plan shows political maturity."
+                        },
+                        {
+                            "word": "Immaturity",
+                            "pos": "n",
+                            "chi": "<不成熟>",
+                            "eng": "The state of being childish.",
+                            "ex": "His immaturity caused the argument."
+                        }
+                    ]
+                },
+                {
+                    "root": "Confess",
+                    "pos": "v",
+                    "chi": "<坦白; 懺悔>",
+                    "eng": "To admit something you did wrong.",
+                    "ex": "He confessed to breaking the window.",
+                    "family": [
+                        {
+                            "word": "Confession",
+                            "pos": "n",
+                            "chi": "<供詞; 懺悔>",
+                            "eng": "An admission of guilt.",
+                            "ex": "The suspect made a full confession."
+                        }
+                    ]
+                },
+                {
+                    "root": "Tragedy",
+                    "pos": "n",
+                    "chi": "<悲劇; 災難>",
+                    "eng": "A very sad event; a serious play with an unhappy ending.",
+                    "ex": "The fire was a terrible tragedy.",
+                    "family": [
+                        {
+                            "word": "Tragic",
+                            "pos": "adj",
+                            "chi": "<悲慘的; 悲劇的>",
+                            "eng": "Extremely sad.",
+                            "ex": "They died in a tragic accident."
+                        },
+                        {
+                            "word": "Tragically",
+                            "pos": "adv",
+                            "chi": "<悲慘地>",
+                            "eng": "In a very sad way.",
+                            "ex": "Tragically, help arrived too late."
+                        }
+                    ]
+                },
+                {
+                    "root": "Devastated",
+                    "pos": "adj",
+                    "chi": "<極度傷心的; 被摧毀的>",
+                    "eng": "Extremely shocked and sad.",
+                    "ex": "She was devastated by the news.",
+                    "family": [
+                        {
+                            "word": "Devastate",
+                            "pos": "v",
+                            "chi": "<摧毀; 使震驚>",
+                            "eng": "To destroy completely.",
+                            "ex": "Typhoons devastated the coastal villages."
+                        },
+                        {
+                            "word": "Devastating",
+                            "pos": "adj",
+                            "chi": "<毀滅性的>",
+                            "eng": "Causing great damage.",
+                            "ex": "A devastating fire destroyed the school hall."
+                        },
+                        {
+                            "word": "Devastation",
+                            "pos": "n",
+                            "chi": "<毀滅; 嚴重破壞>",
+                            "eng": "Great destruction.",
+                            "ex": "The earthquake left devastation behind."
+                        }
+                    ]
+                },
+                {
+                    "root": "Foe",
+                    "pos": "n",
+                    "chi": "<敵人; 仇敵>",
+                    "eng": "An enemy.",
+                    "ex": "The knight faced his greatest foe.",
+                    "family": [
+                        {
+                            "word": "Friend or foe",
+                            "pos": "phrase",
+                            "chi": "<是敵是友>",
+                            "eng": "Used to ask if someone is on your side.",
+                            "ex": "The guard challenged us: friend or foe?"
+                        }
+                    ]
+                },
+                {
+                    "root": "Foresee",
+                    "pos": "v",
+                    "chi": "<預見; 預知>",
+                    "eng": "To know that something will happen before it does.",
+                    "ex": "Nobody foresaw the sudden storm.",
+                    "family": [
+                        {
+                            "word": "Foreseeable",
+                            "pos": "adj",
+                            "chi": "<可預見的>",
+                            "eng": "Able to be predicted.",
+                            "ex": "Prices will stay high for the foreseeable future."
+                        },
+                        {
+                            "word": "Unforeseen",
+                            "pos": "adj",
+                            "chi": "<無法預料的>",
+                            "eng": "Not expected.",
+                            "ex": "The match was cancelled due to unforeseen circumstances."
+                        },
+                        {
+                            "word": "Foresight",
+                            "pos": "n",
+                            "chi": "<遠見; 先見之明>",
+                            "eng": "The ability to predict the future.",
+                            "ex": "With foresight, she saved money for emergencies."
+                        }
+                    ]
+                },
+                {
+                    "root": "Banishment",
+                    "pos": "n",
+                    "chi": "<流放; 放逐>",
+                    "eng": "Being sent away from your home as a punishment.",
+                    "ex": "The prince's banishment separated him from Juliet.",
+                    "family": [
+                        {
+                            "word": "Banish",
+                            "pos": "v",
+                            "chi": "<放逐; 驅逐>",
+                            "eng": "To send someone away as a punishment.",
+                            "ex": "The king banished the traitor."
+                        },
+                        {
+                            "word": "Banished",
+                            "pos": "adj",
+                            "chi": "<被放逐的>",
+                            "eng": "Sent away from home.",
+                            "ex": "The banished prince lived in exile."
+                        }
+                    ]
+                },
+                {
+                    "root": "Mercurial",
+                    "pos": "adj",
+                    "chi": "<善變的; 反覆無常的>",
+                    "eng": "Changing mood quickly and unpredictably.",
+                    "ex": "His mercurial temper made him hard to work with."
+                },
+                {
+                    "root": "Ecstasy",
+                    "pos": "n",
+                    "chi": "<狂喜; 極度興奮>",
+                    "eng": "Extreme happiness.",
+                    "ex": "He was in ecstasy when he saw her again.",
+                    "family": [
+                        {
+                            "word": "Ecstatic",
+                            "pos": "adj",
+                            "chi": "<狂喜的; 興奮不已的>",
+                            "eng": "Extremely happy.",
+                            "ex": "The fans were ecstatic after the win."
+                        },
+                        {
+                            "word": "Ecstatically",
+                            "pos": "adv",
+                            "chi": "<狂喜地>",
+                            "eng": "With extreme happiness.",
+                            "ex": "The crowd cheered ecstatically."
+                        }
+                    ]
+                }
+            ]
+        }
+    ];
+    // Quiz date badge: days remaining until the handwritten school quiz date (dd/mm/yyyy).
+    const WEEKDAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    function parseQuizDate(iso) { const [y,m,d] = iso.split('-').map(Number); return new Date(y, m-1, d); }
+    function quizBadge(iso) {
+        if (!iso) return '';
+        const d = parseQuizDate(iso);
+        const today = new Date(); today.setHours(0,0,0,0);
+        const diff = Math.round((d - today) / 86400000);
+        const label = `Quiz: ${WEEKDAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()} (${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()})`;
+        const days = diff > 1 ? `in ${diff} days` : diff === 1 ? 'tomorrow' : diff === 0 ? 'TODAY' : 'done';
+        return `${label} (${days})`;
+    }
+
+    function renderMainGrid(data = allData) {
+        const container = document.getElementById('mainApp');
+        container.innerHTML = '';
+
+        data.forEach(section => {
+            const sec = document.createElement('div');
+            const count = section.items.length;
+            sec.innerHTML = `<h2 class="week-title">${section.week} <span style="font-size:0.9rem;color:rgba(255,255,255,0.4)">· ${count} headwords</span><div class="quiz-date">${quizBadge(section.date)}</div></h2>`;
+
+            const grid = document.createElement('div');
+            grid.className = 'vocab-grid';
+
+            section.items.forEach(item => {
+                const stackWrapper = document.createElement('div');
+                stackWrapper.className = 'stack-wrapper';
+                stackWrapper.onclick = (e) => openFocus(item, e.currentTarget);
+
+                const stack = document.createElement('div');
+                stack.className = 'card-stack';
+
+                const stackLabel = (item.pos && item.pos.indexOf('phr') !== -1) || (item.pos && item.pos.indexOf('phrase') !== -1) ? 'PHRASE' : 'ROOT';
+
+                let stackContent = `
+                    <div class="card-item">
+                        <span class="family-label">${stackLabel}</span>
+                        <h3 class="word-main" style="font-size:1.4rem">${item.root}</h3>
+                        <span class="pos-badge">${item.pos}</span>
+                    </div>
+                `;
+                if (item.family) {
+                    item.family.forEach((f, idx) => {
+                        if (idx < 2) {
+                            stackContent += `<div class="card-item"></div>`;
+                        }
+                    });
+                }
+
+                stack.innerHTML = stackContent;
+                stackWrapper.appendChild(stack);
+                grid.appendChild(stackWrapper);
+            });
+
+            sec.appendChild(grid);
+            container.appendChild(sec);
+        });
+    }
+
+    function openFocus(item, originElement) {
+        const overlay = document.getElementById('focusOverlay');
+        const container = overlay.querySelector('.focus-container');
+
+        container.classList.remove('animate-in');
+        container.innerHTML = '';
+
+        if (originElement) {
+            const rect = originElement.getBoundingClientRect();
+            const originX = rect.left + rect.width / 2;
+            const originY = rect.top + rect.height / 2;
+            const screenX = window.innerWidth / 2;
+            const screenY = window.innerHeight / 2;
+            const deltaX = originX - screenX;
+            const deltaY = originY - screenY;
+
+            container.style.transition = 'none';
+            container.style.transform = `translate(${deltaX}px, ${deltaY}px) scale(0.2)`;
+        }
+
+        const stackLabel = (item.pos && item.pos.indexOf('phr') !== -1) || (item.pos && item.pos.indexOf('phrase') !== -1) ? 'PHRASE' : 'ROOT WORD';
+
+        container.appendChild(createFocusCard(item.root, item.pos, item.chi, item.eng, item.ex, stackLabel));
+        if (item.family) {
+            item.family.forEach(f => {
+                container.appendChild(createFocusCard(f.word, f.pos, f.chi, f.eng, f.ex, 'RELATED FORM'));
+            });
+        }
+
+        overlay.classList.add('active');
+        void container.offsetHeight;
+
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                container.style.transition = '';
+                container.style.transform = '';
+                container.classList.add('animate-in');
+            });
+        });
+
+        document.body.style.overflow = 'hidden';
+    }
+
+    function createFocusCard(word, pos, chi, eng, ex, labelText) {
+        const div = document.createElement('div');
+        div.className = 'focus-card';
+        div.onclick = function() { this.classList.toggle('flipped'); };
+        div.innerHTML = `
+            <div class="focus-card-inner">
+                <div class="face face-front">
+                    <span class="family-label">${labelText}</span>
+                    <h2 class="word-main">${word}</h2>
+                    <span class="pos-badge">${pos}</span>
+                    <div style="margin-top:20px; font-size:0.7rem; color:rgba(255,255,255,0.4)">CLICK TO FLIP</div>
+                </div>
+                <div class="face face-back">
+                    <div class="chi-def">${chi}</div>
+                    <div class="eng-def">${eng}</div>
+                    <div class="ex-sentence">"${ex}"</div>
+                </div>
+            </div>
+        `;
+        return div;
+    }
+
+    function closeFocus() {
+        const overlay = document.getElementById('focusOverlay');
+        const container = overlay.querySelector('.focus-container');
+        overlay.classList.remove('active');
+        container.classList.remove('animate-in');
+        document.body.style.overflow = 'auto';
+    }
+
+    function filterVocabs() {
+        const searchInput = document.getElementById('vocabSearch');
+        const clearBtn = document.getElementById('clearBtn');
+        const query = searchInput.value.toLowerCase();
+
+        if (query.length > 0) {
+            clearBtn.style.display = 'flex';
+        } else {
+            clearBtn.style.display = 'none';
+        }
+
+        const filtered = allData.map(section => {
+            return {
+                ...section,
+                items: section.items.filter(item => {
+                    const matchRoot = item.root.toLowerCase().includes(query);
+                    const matchChi = item.chi.toLowerCase().includes(query);
+                    const matchEng = item.eng.toLowerCase().includes(query);
+                    const matchWeek = section.week.toLowerCase().includes(query) || (section.date || "").toLowerCase().includes(query) || quizBadge(section.date).toLowerCase().includes(query);
+                    const matchFamily = item.family && item.family.some(f =>
+                        f.word.toLowerCase().includes(query) || f.chi.toLowerCase().includes(query));
+                    return matchRoot || matchChi || matchEng || matchWeek || matchFamily;
+                })
+            };
+        }).filter(section => section.items.length > 0);
+
+        renderMainGrid(filtered);
+    }
+
+    function clearSearch() {
+        const searchInput = document.getElementById('vocabSearch');
+        searchInput.value = '';
+        filterVocabs();
+        searchInput.focus();
+    }
+
+    window.onload = () => renderMainGrid();
+</script>
+
+</body>
+</html>
